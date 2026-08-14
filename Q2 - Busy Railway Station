@@ -1,0 +1,62 @@
+Q2 - Busy Railway Station
+A railway station has several trains arriving and departing on the same day.
+You are given two arrays, arrival and departure, where arrival[i] and departure[i] represent the arrival and departure times of the i-th train, respectively.
+Determine the minimum number of platforms required so that no train has to wait for a platform.
+If one train departs at the exact same time another train arrives, assume they still require separate platforms.
+Examples:
+Input 1:
+arrival = [900, 940, 950, 1100, 1500, 1800]
+departure = [910, 1200, 1120, 1130, 1900, 2000]
+Output 1:
+3
+Input 2:
+arrival = [200, 210, 300, 320, 350, 500]
+departure = [230, 300, 320, 430, 400, 520]
+Output 2:
+2
+Input 3:
+arrival = [900, 1100, 1235]
+departure = [1000, 1200, 1240]
+Output 3:
+1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+def rail(arrival,departure):
+    arrival.sort()
+    departure.sort()
+    i = j = 0
+    count = 0
+    maxCount = 0
+    n = len(arrival)
+    while i<n and j<n:
+        if arrival[i]<=departure[j]:
+            count+=1
+            maxCount = max(count,maxCount)
+            i+=1
+        else:
+            count-=1
+            j+=1
+    return maxCount
+arrival = [900,1100,1235]
+departure= [1000,1200,1240]
+min_num = rail(arrival,departure)
+print("The minimum number of platforms is ",min_num)
