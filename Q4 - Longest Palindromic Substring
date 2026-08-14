@@ -1,0 +1,31 @@
+Q4 - Longest Palindromic Substring
+A palindrome is a string that reads the same forwards and backwards.
+Given a string s, find the longest palindromic substring present in the string.
+If there are multiple longest palindromic substrings of the same length, return any one of them.
+Examples:
+Input 1:
+s = "babad"
+Output 1:
+"bab" - Note: "aba" is also a valid output.
+Input 2:
+s = "cbbd"
+Output 2:
+"bb"
+Input 3:
+s = "racecar"
+Output 3:
+"racecar"
+
+
+def palindrome(string_1):
+    longest_str = ""
+    for i in range(len(string_1)):
+        for j in range(i+1, len(string_1)+1):
+            temp = string_1[i:j]
+            if temp == temp[::-1] and len(longest_str)<len(temp):
+                longest_str = temp
+    return longest_str
+
+string_1 = "cbbd"
+res = palindrome(string_1)
+print(res)
