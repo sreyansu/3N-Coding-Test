@@ -1,0 +1,33 @@
+Q1 - Subarrays Divisible by 3
+A math teacher writes a list of positive integers on the board called nums.
+Students must determine how many continuous subarrays have a total sum that is divisible by 3.
+A subarray must be continuous, meaning no elements can be skipped.
+Return the total number of such subarrays.
+Examples:
+Input 1:
+nums = [1, 2, 3, 4]
+Output 1:
+4
+Input 2:
+nums = [3, 6, 9]
+Output 2:
+6
+Input 3:
+nums = [1, 1, 1]
+Output 3:
+1
+
+
+def subarr(nums):
+    ans = 0
+    for i in range(len(nums)):
+        total = 0
+        for j in range(i,len(nums)):
+            total+=nums[j]
+            if total % 3==0:
+                ans+=1
+    return ans
+
+nums = [1,2,3,4]
+res = subarr(nums)
+print(res)
