@@ -1,0 +1,39 @@
+Q5 - Decrypt the String
+There is a string a (unknown to you), consisting of lowercase Latin letters. It is encrypted into a strings according to the following rule:
+• After each character of string a, an arbitrary (possibly zero) number of lowercase
+Latin letters, different from that character, is added.
+• After each such added character, the original character is added again.
+You are given the encrypted string s and need to output the original string a.
+It is guaranteed that the original string a can be uniquely determined from s.
+Examples:
+Input 1:
+s = "abacabac"
+Output 1:
+"ac"
+Input 2:
+s= "qzxcq"
+Output 2:
+"a"
+Input 3:
+s = "sasubumamtaoteteccoh"
+Output 3: #Wrong Test CASE
+"sumatotech"
+
+
+def decrypt_string(s):
+    result = []
+    i = 0
+    while i < len(s):
+        ch = s[i]
+        result.append(ch)
+        j = i + 1
+        while j < len(s) and s[j] != ch:
+            j += 1
+        if j < len(s):
+            i = j + 1
+        else:
+            i += 1
+    return "".join(result)
+
+print(decrypt_string("abacabac"))
+
